@@ -1,0 +1,10 @@
+# Install torch separately (historical run: torch==2.7.0+cu126, installed from the official PyTorch CUDA 12.6 wheel index).
+transformers==4.51.3
+trl==0.18.2
+peft==0.15.2
+accelerate==1.6.0
+datasets==3.6.0
+numpy==1.26.4
+safetensors==0.5.3
+huggingface-hub==0.31.4
+tokenizers==0.21.4

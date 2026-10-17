@@ -1,0 +1,261 @@
+{
+  "public_release_date": "2026-10-17",
+  "scope": "Curated source, configurations and derived metrics only",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "cab5c4274e6141b49034f63c51ecd8062d1775756b4b26ce6bbcd4f3ce2ef75c",
+      "bytes": 57
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "49b149d2926d1448e71e83fb5e5103d15a3f0d4ef064d62fda2bd68e6dc363ee",
+      "bytes": 163
+    },
+    {
+      "path": "anchor_loss.py",
+      "sha256": "34e9c64c3b400cca96d39839477f36b24cb9b5274f716492f097cf3adca25b29",
+      "bytes": 4728
+    },
+    {
+      "path": "aprkit/__init__.py",
+      "sha256": "fa16020f5e3fa229c1b2fb845eec4871ae11ada0c7d9aaa7a94ddb3a9949eaaa",
+      "bytes": 79
+    },
+    {
+      "path": "aprkit/common.py",
+      "sha256": "663c75de1f2ef509a626275efd19f3db0f0ca39638b70e1e3f89a25fd3e60866",
+      "bytes": 1692
+    },
+    {
+      "path": "aprkit/development.py",
+      "sha256": "13b1037e136e616095ebcdb90c193a19615fb407ceda6c2cfe5da4ad6bd7a80b",
+      "bytes": 7148
+    },
+    {
+      "path": "aprkit/execution.py",
+      "sha256": "6b37ed46cf9110be07b4e5ef1c7558148b22badf5941fc704a8b658d4166516d",
+      "bytes": 3508
+    },
+    {
+      "path": "aprkit/grpo_monitor.py",
+      "sha256": "af3ee42e3cac35df401adc3bd0885a0e19b08a876344570f6a99fc58c2f87522",
+      "bytes": 4511
+    },
+    {
+      "path": "aprkit/reward.py",
+      "sha256": "3cd588218341865ffddcede2ee66d8cbd6581a298a14056c283cb72f05428234",
+      "bytes": 4502
+    },
+    {
+      "path": "aprkit/reward_candidates.py",
+      "sha256": "fd55a08efec4b5482e374d758e29d5476f612fccb6858c350eb6ff687ef305dc",
+      "bytes": 2318
+    },
+    {
+      "path": "aprkit/task.py",
+      "sha256": "886d25256e3c9967152b0f1f58840384314fefef2dcffa0388473466a0e329e9",
+      "bytes": 10365
+    },
+    {
+      "path": "aprkit/training.py",
+      "sha256": "640f02368e5ae823defa26c2af5c968eae7fcb5b96e6670af984785b78021135",
+      "bytes": 6388
+    },
+    {
+      "path": "aprkit/worker.py",
+      "sha256": "a2dd00c00547bc33c54b0e53d2165133e7dc0a37b1d3002ecb49e6b8a095ba3e",
+      "bytes": 2357
+    },
+    {
+      "path": "configs/grpo4.json",
+      "sha256": "8096d04a47bd37640b18391c20e276d5426e085c5432e44243e505600e6637b7",
+      "bytes": 1569
+    },
+    {
+      "path": "configs/grpo8.json",
+      "sha256": "bf5bcbc7d0f2b65e269d89481dc2bbdf64b79a8b55388bba2b35efe74dd2a01f",
+      "bytes": 1569
+    },
+    {
+      "path": "configs/hybrid.json",
+      "sha256": "6ca7537daa621042a18cc1f4ab5035fdc765032e635338b15fc30956148428c9",
+      "bytes": 1570
+    },
+    {
+      "path": "configs/sft30.json",
+      "sha256": "f5151fac5f14186c970dab798184c705a27d832556bd7183ce7895fbc9023bbe",
+      "bytes": 1362
+    },
+    {
+      "path": "configs/supervision_only.json",
+      "sha256": "9f7b7682d8cd73b91a18fe2eed6242c1bf5c9443dd8f58cfb9acd4bba5e30844",
+      "bytes": 1223
+    },
+    {
+      "path": "counterexample_reward.py",
+      "sha256": "fbd74d3a44e07c46579b6094daaa07143d3d4c8d1ae7e5cb7e57db68f28fb590",
+      "bytes": 727
+    },
+    {
+      "path": "data/README.md",
+      "sha256": "a96544c22c076b3982649a11c39976654cc786faa9baa3df608f0fda73a976e1",
+      "bytes": 1354
+    },
+    {
+      "path": "data/task_manifest.json",
+      "sha256": "d2689f9cbd920978488c5639695f69a60555875da121a87c8bb5f5d07245ac21",
+      "bytes": 30667
+    },
+    {
+      "path": "dataset_io.py",
+      "sha256": "1e83e7222bc03a8f3205607c0095b9ca3fcf113fcf7db0f1a8cd0de768493a0e",
+      "bytes": 1336
+    },
+    {
+      "path": "docs/EXPERIMENTS.md",
+      "sha256": "1c59c716950819d75c150c83f11382dcbc0ef9fd59fe9f79dfab7f880d2dd9c1",
+      "bytes": 4798
+    },
+    {
+      "path": "docs/REWARD.md",
+      "sha256": "0eb1d9de320aec376506b5ae4f0da7250a45f584df1c50975fd2eb31e9390b75",
+      "bytes": 1864
+    },
+    {
+      "path": "docs/RUNNING.md",
+      "sha256": "c57777c518e3c861e41cf0bcbd197d5a4c0b6259bc2f9b1a4cee86f38e272fbf",
+      "bytes": 3197
+    },
+    {
+      "path": "evaluate.py",
+      "sha256": "904ce376384c3d02453b274370673e47bd73ab2f0d37fbc61c269f4459c57541",
+      "bytes": 3646
+    },
+    {
+      "path": "gated_reward.py",
+      "sha256": "a243b80c2c7335cd7360089a86236aadfcdc9e5e8e61b0bd3e53523da63f07f2",
+      "bytes": 2843
+    },
+    {
+      "path": "input_coverage_reward.py",
+      "sha256": "e1dd7095b494232ed9faabf4f6d3a613a9fede8116b0763be9f8316510baa465",
+      "bytes": 5052
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "masked_data.py",
+      "sha256": "85acc0cc1934c67b6ef22d28126877c9df63b5b0d8f27b456330afec6418952d",
+      "bytes": 4552
+    },
+    {
+      "path": "modeling.py",
+      "sha256": "86db7beeefe981ca85ef11499a42289685b0804e2f99581e6b5af5cae0d64ce4",
+      "bytes": 1604
+    },
+    {
+      "path": "native_helpers.py",
+      "sha256": "f1249ce7fb6d8935597556da5204d1e401b72a82b344a646f4bbf307f8c30b64",
+      "bytes": 1683
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "a3530852741ab1eb161661febce7969e3213fa24b76e00a036ed5676ff2bcc86",
+      "bytes": 814
+    },
+    {
+      "path": "provenance/source_map.json",
+      "sha256": "03caeb81c47e5717f1af427727d290e9fc8c5674f80e1328eaff3bb0ec898bde",
+      "bytes": 5729
+    },
+    {
+      "path": "quality_reward.py",
+      "sha256": "f706944ab4934a053ec689bc814bd46e3f0fb497beb1aaf7214657f2ee91459d",
+      "bytes": 2479
+    },
+    {
+      "path": "README.md",
+      "sha256": "48bbc74500391438aea98a399f51fe880548c6a0de134c2fd58817b80b473aae",
+      "bytes": 5113
+    },
+    {
+      "path": "requirements.train.txt",
+      "sha256": "f9b19c9906b1034cd2e5baff7181dacd4b272c17d7e846ce0a64e89924b42171",
+      "bytes": 280
+    },
+    {
+      "path": "results/per_task_metrics.csv",
+      "sha256": "797627afe4ac9a9700ca01541c043c3dcc102d102f25b74b5a7d3ad9f190e21b",
+      "bytes": 262503
+    },
+    {
+      "path": "results/README.md",
+      "sha256": "313409d970d856307657653a8b9bf76cb29d34c4b45d1ae19e414a59fc197501",
+      "bytes": 1174
+    },
+    {
+      "path": "results/rollout_diagnostics.json",
+      "sha256": "7469265dda43f7db7a573b12180a7470a4b0adc9578522a313b2aea8f05aede6",
+      "bytes": 48096
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "d29f9b8e809c6ff1f2a4764faa7f671ffe60f01443ee5ff9c84c4d5f947de089",
+      "bytes": 49191
+    },
+    {
+      "path": "summarize.py",
+      "sha256": "c414c1d7d25a727a9fd3827fb178f1b4d9f3319acf7afde1211a31bd14295ba5",
+      "bytes": 3604
+    },
+    {
+      "path": "supervised_trainer.py",
+      "sha256": "a7f2c245152f8ac813706aba6fddbe80c7b722fac7557a37f814e27a62cae0bd",
+      "bytes": 1074
+    },
+    {
+      "path": "tests/test_public_contract.py",
+      "sha256": "be993ce482ac8f3a34de8a37be49d9074ec8f4c49e37811ad29c8643790d085e",
+      "bytes": 5799
+    },
+    {
+      "path": "tests/test_reward.py",
+      "sha256": "67aaade0830dea72e81094f3620025035ca5cc510304a29d3123858964f10f8a",
+      "bytes": 5401
+    },
+    {
+      "path": "tests/test_training_boundaries.py",
+      "sha256": "ed04c60dcf8c18ab392e1506e8b4954a68f8419c9f286a44385c88aa3762551c",
+      "bytes": 4822
+    },
+    {
+      "path": "train.py",
+      "sha256": "7e545264e9796caae6e168a6cdebda6a58a81a9d447488b5a62b095f553453db",
+      "bytes": 8836
+    },
+    {
+      "path": "UPSTREAM_LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "verify_release.py",
+      "sha256": "5aea624c9f91bd31278e24b8dc78656001bc493e3d22d56de4c9c4d927626a5e",
+      "bytes": 979
+    }
+  ],
+  "excluded": [
+    "private Git history",
+    "model weights",
+    "raw benchmark programs",
+    "raw model responses",
+    "cloud launch/transfer scripts",
+    "private filesystem paths"
+  ],
+  "manifest_self_excluded": true,
+  "new_GPU_experiment_performed": false
+}

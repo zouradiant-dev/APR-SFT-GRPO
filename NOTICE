@@ -1,0 +1,16 @@
+APR-SFT-GRPO
+Public source release prepared 2026-10-17 by zouradiant-dev.
+
+The research task is based on APR-RL:
+https://github.com/Tomsawyerhu/APR-RL
+The upstream Apache-2.0 license is retained in UPSTREAM_LICENSE.
+LICENSE retains the project Apache-2.0 license.
+
+The single-GPU task/parser/executor/training code was implemented in the
+preceding LoRA research project. This release extracts its reusable components,
+removes cloud and personal-machine bindings, adds portable entry points and
+publishes derived result labels. Changes are documented in provenance/source_map.json.
+
+Referenced external assets: Qwen2.5-Coder-1.5B-Instruct, HumanEval and MBPP.
+Base models, adapters, benchmark source programs and raw model responses are
+not distributed in this release. Their respective upstream terms still apply.

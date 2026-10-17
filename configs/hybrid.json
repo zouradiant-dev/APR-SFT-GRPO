@@ -1,0 +1,63 @@
+{
+  "route": "hybrid",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "use_vllm": false,
+    "num_generations": 8,
+    "max_prompt_length": 1024,
+    "max_completion_length": 1024,
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 4,
+    "gradient_accumulation_steps": 8,
+    "max_steps": 50,
+    "learning_rate": 3e-06,
+    "beta": 0.02,
+    "disable_dropout": true,
+    "temperature": 0.8,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_kwargs": {
+      "use_reentrant": false
+    },
+    "mask_truncated_completions": true,
+    "eval_strategy": "no",
+    "eval_steps": 20,
+    "save_strategy": "steps",
+    "save_steps": 20,
+    "save_total_limit": 3,
+    "logging_steps": 5,
+    "report_to": [],
+    "optim": "adamw_torch",
+    "warmup_ratio": 0,
+    "lr_scheduler_type": "constant_with_warmup",
+    "remove_unused_columns": false,
+    "dataloader_num_workers": 0,
+    "top_p": 1.0,
+    "top_k": null,
+    "warmup_steps": 5,
+    "loss_type": "bnpo",
+    "use_liger_loss": false,
+    "disable_tqdm": true
+  },
+  "execution": {
+    "timeout": 15.0,
+    "memory_mb": 2048
+  },
+  "expected_training_tasks": 48,
+  "reward_policy": "reference_counterexample_input_coverage_v1",
+  "supervision_coefficient": 0.05,
+  "public_entrypoint": "portable adaptation; paths and frozen private bindings supplied by the caller"
+}
