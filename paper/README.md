@@ -1,6 +1,9 @@
 # Segment-Specific Rewards and Assertion Grounding in Program Repair
 
-Rui Zou · Harbin Institute of Technology · [25S012045@stu.hit.edu.cn](mailto:25S012045@stu.hit.edu.cn)
+**Author:** Rui Zou<br>
+**Affiliation:** Harbin Institute of Technology<br>
+**Email:** [`25S012045@stu.hit.edu.cn`](mailto:25S012045@stu.hit.edu.cn)<br>
+**Repository:** [APR-SFT-GRPO](https://github.com/zouradiant-dev/APR-SFT-GRPO)
 
 [Read the English manuscript (PDF)](APR-GRPO-English.pdf). The LaTeX source and references are included below.
 
