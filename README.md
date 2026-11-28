@@ -1,102 +1,50 @@
-# APR-SFT-GRPO
+# APR-SFT-GRPO · 让模型同时修复代码和生成测试
 
-用单卡 LoRA SFT 和执行反馈 GRPO，让语言模型在同一份回答里生成 Python 反例断言和修复补丁。评测分别检查补丁是否通过原测试、断言能否揭错，以及两者是否同时成立。
+模型读入一道 Python 题和一个有缺陷的函数，在同一次回答中先写能揭露缺陷的断言，再给出修复后的函数。项目考察两个问题：训练时用执行结果给补丁和断言分别打分，能否让模型第一次就写对两者？推理时运行已经生成的补丁，又能校正多少断言？
 
-**项目论文** · [Segment-Specific Rewards and Assertion Grounding in Program Repair（英文 PDF）](paper/APR-GRPO-English.pdf) · [LaTeX 源码与编译说明](paper/README.md)
+[英文论文（PDF）](paper/APR-GRPO-English.pdf) · [逐题结果与字段说明](experiments/qwen35-p0/results/README.md) · [训练与 GPU 评测](experiments/qwen35-p0/README.md) · [论文源码与编译](paper/README.md)
 
-## 最新实验 · Qwen3.5-2B
+## 实验结果
 
-P0 分别给补丁和断言分配奖励与组内优势。推理阶段的 SCEG 用补丁执行结果校正断言，再验证它是否能揭露缺陷，额外模型生成次数为 0。
+主实验在相同的 188 道题上比较 Qwen3.5-2B 的初始监督微调模型（SFT）和强化学习模型（GRPO）。每个模型每题只生成一次。下表均为成功题数，分母为 188。
 
-| dev100 + MBPP 88，合计 188 题 | SFT | G192 seed 42 | G192 seed 43 | G349 续训 seed 42 |
-|---|---:|---:|---:|---:|
-| 补丁通过原测试 | 118 | **126** | 124 | 123 |
-| 严格联合，单次生成 | 44 | 51 | 49 | **53** |
-| 严格联合，开启 SCEG | 99 | **107** | 105 | 104 |
+| 模型 | 补丁通过原测试 | 初答严格联合成功 | 执行校正后严格联合成功 |
+| --- | ---: | ---: | ---: |
+| LoRA SFT | 118 | 44 | 99 |
+| **G192 · seed 42** | **126** | 51 | **107** |
+| G192 · seed 43 | 124 | 49 | 105 |
+| G349 · 从 G192 seed 42 续训 | 123 | **53** | 104 |
 
-两次 G192 相比 SFT 分别多修对 8 题和 6 题，单次生成的严格联合分别多 7 题和 5 题。当前采用 **G192 seed 42 + SCEG**。G349 从同一权重多训练 157 道原题，单次生成的严格联合有所提升，开启 SCEG 后比 G192 少 3 题。
+**严格联合成功**要求补丁通过原测试，所有生成断言都通过参考实现，其中至少一条能让缺陷实现失败，且补丁通过全部这样的反例。
 
-- [项目结构、奖励设计与完整运行命令](experiments/qwen35-p0/README.md)
-- [逐题指标和 CPU 复算](experiments/qwen35-p0/results/README.md)
-- [历史 Qwen2.5 实验](#历史实验)
+- **GRPO 的收益**可以从初答看到。G192 seed 42 比 SFT 多修好 8 题，多 7 题同时满足严格联合要求。两个模型都做执行校正后，差距为 8 题（99 → 107）。
+- **为什么选 G192？** G349 多训练了 157 道题，初答严格联合多 2 题（51 → 53），执行校正后少 3 题（107 → 104）。项目最终采用执行校正后的回答，因此选用 G192 seed 42。其 107 题中，56 题来自 100 题开发集，51 题来自 88 题 MBPP 留出集。
+- 两个评测集均参与过项目迭代。G192 的两次训练共用有序题单，seed 43 还包含实现修订。这里的训练对照是原始 SFT 检查点，同预算继续 SFT 仍待验证。[分数据集结果与训练设置](experiments/qwen35-p0/README.md)
 
-## 历史实验
+## 在 CPU 上复算结果
 
-以下记录使用 Qwen2.5-Coder-1.5B-Instruct，独立于上述 Qwen3.5 实验。
-
-seed46/47/48分别从各自的三断言SFT30检查点出发，纯GRPO各训练50步。下表为三seed平均的**原联合成功率**：
-
-| 路线 | 开发100 | 已查看52 |
-|---|---:|---:|
-| SFT30起点 | 38.00% | 40.38% |
-| 纯GRPO，4候选/题 | 41.00% | 42.31% |
-| 纯GRPO，8候选/题 | **41.00%** | **42.31%** |
-| GRPO8＋断言监督保留 | 42.00% | 41.67% |
-| 额外断言监督50步 | 42.67% | 40.38% |
-
-**纯GRPO8相对原SFT30平均提高3.00和1.92个百分点。** 两套集合均已用于开发，主指标的配对任务bootstrap区间跨0；这是开发观察。最终混合路线相对额外监督的优势方向不一致，尚未确认GRPO普遍优于继续SFT。[实验细节与逐seed计数](docs/EXPERIMENTS.md)保留完整对照和不确定性。
-
-评估对每个模型、每道题只生成一次greedy回答。训练中的4/8候选不是评估时的best-of-4/8。SFT30指在已保存的较长SFT起点上额外进行30步三断言监督，不能理解为从原始基座累计只训练30步。
-
-## 实现内容
-
-- **单actor与固定参考**：原基座冻结；同seed SFT30作为固定KL参考，actor始终为单rank16 LoRA，参考适配器不与actor叠加。
-- **执行反馈**：区分修复原测试通过、参考断言正确、有效揭错和修复一致性；基础设施错误会停止训练。
-- **奖励约束**：所有断言参考PASS且至少有一个有效反例，才给正奖励；增加有上限的不同输入覆盖加分，重复断言不增加覆盖。
-- **训练诊断**：保存候选及执行轨迹，检查奖励组方差、有效学习信号、全屏蔽token、有限损失/梯度和固定参考是否更新。
-- **监督消融**：相同三断言SFT30起点，比较纯GRPO、GRPO＋0.05断言监督保留、只监督；直接监督只作用于断言、格式和EOS。
-
-```mermaid
-flowchart LR
-  S[SFT30 / each seed] --> G[Pure GRPO50 / 4 or 8 candidates]
-  S --> H[GRPO8 + assertion replay50]
-  S --> C[Assertion replay only50]
-  S --> E[One greedy answer per evaluation task]
-  G --> E
-  H --> E
-  C --> E
-```
-
-## 历史实验的本地复算
-
-Python3.10及以上，仅需标准库：
+在仓库根目录使用 Python 3.10 或更高版本运行以下命令。它们只用标准库和公开的逐题标签，无需下载模型或数据集。
 
 ```bash
-git clone https://github.com/zouradiant-dev/APR-SFT-GRPO.git
-cd APR-SFT-GRPO
-python summarize.py --check
-python verify_release.py
-python -m unittest discover -s tests -v
-python train.py --config configs/grpo8.json --dry-run
+python -B experiments/qwen35-p0/results/summarize.py --check
+python -B summarize.py --check
+python -B verify_release.py
 ```
 
-`summarize.py`从2,280条公开逐题标签重算两套集合、五条路线、三个seed的成绩，不执行模型和任务程序。`--check`将计数与历史汇总核对；这些标签是原运行记录的派生数据，复算不等于独立重放原始评分。
+第一条复算上表的 Qwen3.5 实验。看到 `Verified: 1,028 labels in 11 run/split groups.` 即表示公开汇总与逐题标签一致。第二条复算早期 Qwen2.5 的 2,280 条记录，第三条核对发布文件指纹。同一题可出现在多个运行中。[逐题 CSV](experiments/qwen35-p0/results/per_task_metrics.csv) · [分评测集汇总](experiments/qwen35-p0/results/summary.json)
 
-## 历史训练与评估代码
+## 模型如何训练和评分
 
-[运行说明](docs/RUNNING.md)提供依赖、任务格式、原生LoRA训练与单回答评估入口。历史GPU环境为RTX4090、PyTorch2.7.0+cu126、TRL0.18.2、PEFT0.15.2；依赖版本见[requirements.train.txt](requirements.train.txt)。
+1. **监督微调。** 用 349 道 HumanEval / MBPP 原题对应的 1,473 条缺陷记录训练一个 LoRA 适配器，让模型学会先输出断言、再输出完整补丁。[数据格式与来源](experiments/qwen35-p0/README.md#数据格式和来源)
+2. **分段 GRPO。** G192 在 192 道训练题上各采样 4 份回答。断言按输入能否区分缺陷、期望值是否正确等信号评分，补丁按原测试和有效反例的通过情况评分。两组奖励分别在同题候选间比较，同一个 LoRA 适配器据此学习哪些断言和补丁更值得生成。[奖励实现](experiments/qwen35-p0/span_credit.py)
+3. **执行校正。** 本项目把在生成后执行补丁、校正和筛选断言的流程称为 *self-consistent execution grounding*（SCEG）。它复用初答中的补丁和缺陷函数，无需额外调用模型。补丁也可能给出错误期望值，因此离线评测另用参考实现核验。[SCEG 实现](experiments/qwen35-p0/ttsv.py) · [方法来源](paper/README.md#evidence-and-attribution)
 
-本公开版抽取已完成实验的训练组件，新增可移植路径参数。奖励、固定参考和监督掩码保留原实现；云端启动、完整断点封条及历史机器绑定已移除。公开入口通过静态、配置及CPU单元检查，发布时没有重新执行GPU端到端训练。
+复跑 GPU 训练需要另行准备任务 JSONL、基座和相应起始适配器。仓库提供配置、数据指纹和派生指标。执行模型生成的 Python 代码时使用隔离环境。[GPU 运行说明](experiments/qwen35-p0/README.md#gpu-运行)
 
-## 历史代码目录
+## 早期实验与项目来源
 
-```text
-aprkit/                 任务解析、执行器、评分、单actor/固定参考和数值监控
-*_reward.py             测试正确性、有效反例和输入覆盖奖励
-masked_data.py          断言/格式/EOS监督掩码
-anchor_loss.py          混合训练及只监督控制的相同示范顺序
-train.py / evaluate.py  可移植训练入口 / 原生LoRA单回答评估
-configs/                SFT30、GRPO4/8、混合和只监督配置
-data/                   原任务ID与哈希、外部任务格式说明
-results/                逐题指标、汇总及训练侧计数
-summarize.py             无GPU成绩复算
-tests/                  奖励、配置、数据边界和结果一致性检查
-docs/                   设计、实验和运行说明
-provenance/              公开文件哈希、来源与提取说明
-```
+在 Qwen2.5-Coder-1.5B-Instruct 上，三个训练种子分别从各自的 SFT30 检查点出发。在相同的 100 道开发题上，每题采样 8 个训练候选的 GRPO 将平均原联合成功率从 **38.00% 提至 41.00%**，严格联合从 **14.67% 提至 20.67%**。原联合要求至少生成一条有效反例，且补丁通过原测试和全部有效反例。按题配对的 bootstrap 给出原联合增幅的 95% 描述区间为 −1 至 +7 个百分点。[逐种子结果与对照](docs/EXPERIMENTS.md) · [历史训练入口](docs/RUNNING.md) · [历史奖励设计](docs/REWARD.md)
 
-公开包约定只发布源代码、配置和必要的派生结果；模型权重、完整基准程序、原始响应、完整训练日志、云端传输脚本和个人路径均不在包内。训练和模型评估需要自行准备相应基座、适配器起点及任务数据；完整权重不随本仓库分发。
+先写测试再给补丁的任务设置沿用 [Repair-R1](https://arxiv.org/abs/2507.22853)，数据来自作者发布的 [APR-RL](https://github.com/Tomsawyerhu/APR-RL)。两个实验阶段分别使用 [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) 和 [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)。
 
-## 来源
-
-任务研究基于[APR-RL](https://github.com/Tomsawyerhu/APR-RL)，模型分别使用 [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) 和 [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)，任务来源为HumanEval与MBPP。保留[Apache-2.0许可证](LICENSE)、[上游许可证](UPSTREAM_LICENSE)及[来源说明](NOTICE)。
+[Apache-2.0 许可](LICENSE) · [上游许可](UPSTREAM_LICENSE) · [来源与归属](NOTICE)
