@@ -269,13 +269,13 @@
     },
     {
       "path": "paper/APR-GRPO-English.pdf",
-      "sha256": "edd2e7721548489264ce7d675b2d835e711cf7dc6aa0acc87b2cd65e6b94a4e7",
-      "bytes": 205813
+      "sha256": "635bd97a7f78233f5ee13bd67c63a67542aa8e56bd66129f8b4388d4bc07332d",
+      "bytes": 206831
     },
     {
       "path": "paper/README.md",
-      "sha256": "da7ef6276b14de3608d548690ba285c43b8428762db43774b0d5ae34bace28b9",
-      "bytes": 3534
+      "sha256": "adb1d7992ccf912683da3e363c18e41dc04d7c2a8a904ac5ca2a1614633a754b",
+      "bytes": 3640
     },
     {
       "path": "paper/method.tex",
@@ -284,8 +284,8 @@
     },
     {
       "path": "paper/paper.tex",
-      "sha256": "1d71e50301a16dc3273986359614b0eecbaff6639ddd0dbe015b1dc2d3df40ab",
-      "bytes": 15923
+      "sha256": "f0fccb18d75b3433551b54db2d356c536df8cd39d543eb7457c26835a19f934d",
+      "bytes": 16032
     },
     {
       "path": "paper/refs.bib",
