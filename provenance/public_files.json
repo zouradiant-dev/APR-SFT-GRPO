@@ -1,6 +1,6 @@
 {
   "public_release_date": "2026-10-17",
-  "scope": "Curated source, configurations and derived metrics only",
+  "scope": "Curated source, configurations, derived metrics and English manuscript",
   "files": [
     {
       "path": ".gitattributes",
@@ -24,8 +24,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "c1ac8e004bda69122fbcdc1fd54432fd5e91bb1d650bee33a2cfcd0b29c1fdac",
-      "bytes": 6115
+      "sha256": "94d93c3c1eed19e714c0a728be9451f60f74c8ea5e3fef985ed5aa51a4867d7e",
+      "bytes": 6299
     },
     {
       "path": "UPSTREAM_LICENSE",
@@ -266,6 +266,36 @@
       "path": "native_helpers.py",
       "sha256": "f1249ce7fb6d8935597556da5204d1e401b72a82b344a646f4bbf307f8c30b64",
       "bytes": 1683
+    },
+    {
+      "path": "paper/APR-GRPO-English.pdf",
+      "sha256": "edd2e7721548489264ce7d675b2d835e711cf7dc6aa0acc87b2cd65e6b94a4e7",
+      "bytes": 205813
+    },
+    {
+      "path": "paper/README.md",
+      "sha256": "da7ef6276b14de3608d548690ba285c43b8428762db43774b0d5ae34bace28b9",
+      "bytes": 3534
+    },
+    {
+      "path": "paper/method.tex",
+      "sha256": "027eb2e2657a41e0433a6b38a7055d3ce6b1c2b5307f407b6a2f1bcc3212c03e",
+      "bytes": 6913
+    },
+    {
+      "path": "paper/paper.tex",
+      "sha256": "1d71e50301a16dc3273986359614b0eecbaff6639ddd0dbe015b1dc2d3df40ab",
+      "bytes": 15923
+    },
+    {
+      "path": "paper/refs.bib",
+      "sha256": "3ee56e3f05f073292b7aaf4a86d2c463ac1b112adcf544eafb070e377a0064e6",
+      "bytes": 6866
+    },
+    {
+      "path": "paper/results.tex",
+      "sha256": "0026749b75991eba4a63f013262f54239fd2e8e98c17c7f786b0a7f6cf2f796d",
+      "bytes": 9024
     },
     {
       "path": "provenance/source_map.json",

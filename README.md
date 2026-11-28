@@ -2,6 +2,8 @@
 
 用单卡 LoRA SFT 和执行反馈 GRPO，让语言模型在同一份回答里生成 Python 反例断言和修复补丁。评测分别检查补丁是否通过原测试、断言能否揭错，以及两者是否同时成立。
 
+**项目论文** · [Segment-Specific Rewards and Assertion Grounding in Program Repair（英文 PDF）](paper/APR-GRPO-English.pdf) · [LaTeX 源码与编译说明](paper/README.md)
+
 ## 最新实验 · Qwen3.5-2B
 
 P0 分别给补丁和断言分配奖励与组内优势。推理阶段的 SCEG 用补丁执行结果校正断言，再验证它是否能揭露缺陷，额外模型生成次数为 0。

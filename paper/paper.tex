@@ -1,0 +1,111 @@
+% Build with pdfLaTeX, BibTeX, pdfLaTeX, pdfLaTeX.
+\documentclass[10pt,journal,onecolumn,oneside,letterpaper,draftclsnofoot]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,tikz}
+\usepackage[compatibility=false,font=normalsize,labelfont=normalfont,labelsep=colon,
+            justification=justified,singlelinecheck=true]{caption}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Segment-Specific Rewards and Assertion Grounding in Program Repair},
+            pdfauthor={Rui Zou},pdfsubject={A paired evaluation of test generation and function repair}}
+\captionsetup[figure]{name=Figure}
+\captionsetup[table]{name=Table,position=top}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\SCEG}{SCEG}
+\newcommand{\GRPO}{GRPO}
+\definecolor{accent}{HTML}{225771}
+\interdisplaylinepenalty=2500
+\begin{document}
+\title{Segment-Specific Rewards and Assertion Grounding in Program Repair}
+\author{Rui Zou}
+\maketitle
+
+\begin{abstract}
+A program repair model can produce a patch that passes the available tests and still give the wrong expected output for an input that exposes the defect. We study how training and test-time execution each affect this discrepancy. Starting from a supervised Qwen3.5-2B adapter, we use group relative policy optimization (GRPO) to assign separate advantages to assertions and patches. On 188 Python tasks, two runs trained on 192 problems average 125 patches passing the original tests, up from 118 at the supervised starting point. Strict joint successes rise from 44 to 50 on average. This measure also requires every assertion to hold on the reference and the patch to pass a nonempty set of valid counterexamples. For one trained checkpoint, revising assertions by executing the saved patches raises the strict count from 51 to 107, with one greedy generation per task. The supervised model reaches 99 under the same procedure. Grounding can also propagate a patch error. Ten tasks lose every valid counterexample when the patch fails the original suite, a loss that leaves their joint scores unchanged.
+\end{abstract}
+
+\section{Introduction}
+For the input \code{'abcdefg'}, a model wrote a function that returned \code{'aceg'} and a test that expected \code{'adg'}. The function was supposed to retain the characters at indices $0,2,4,\ldots$, so its output was correct. The test, however, accepted the buggy implementation. From a training perspective, the example poses a credit assignment problem: the model chose a useful input and wrote a working patch, yet miscalculated the expected value. At inference time it poses a different question. If a patch and a test disagree, under what conditions should we change the test?
+
+Repair-R1 introduced a setup in which a model writes discriminative tests before producing a repair, and both outputs receive execution feedback \cite{repairr1}. We adopt that ordering and use part of its released APR-RL data \cite{aprdata}. We study a single policy that emits a JSON array of assertions and a Python patch in one response. We score the two spans separately during training. When an assertion has the wrong expected value, a training-time execution probe can still establish whether the selected input distinguishes the reference implementation from the buggy one.
+
+The example above suggests a second use for execution. Once the model has written its patch, we can run that patch on the input it chose and examine the returned value. We developed a postprocessing rule for this project and named it \emph{self-consistent execution grounding} (SCEG). Its implementation is available in the project's inference module \cite{scegcode}. Here, self-consistency means that a revised assertion agrees with the patch in the same answer. A faulty patch can therefore turn a correct assertion into an incorrect one. We measure that loss separately because a patch that fails the original tests already has a joint score of zero.
+
+We keep one greedy answer per checkpoint and task, and score it both before and after grounding. This gives three comparisons. First, at identical decoding settings, does training improve the original answer? Second, with the generated patch fixed, which assertions does grounding recover or invalidate? Third, does training on a further 157 problems improve the checkpoint used with grounding? The last comparison gives different answers under the two scoring conditions. Extending training from 192 to 349 problems raises the unmodified strict count from 51 to 53 but lowers the grounded count from 107 to 104.
+
+\section{Task and Related Work}
+\subsection{What counts as a successful repair?}
+A task contains a function specification, its entry point, a buggy implementation $b$, a reference implementation $g$, and an original test suite $U$. The model sees the specification, entry point, and buggy code. It produces one to three assertions followed by a replacement function $p$. Write $T$ for the set of generated assertions. Following the discriminative test criterion used in Repair-R1 \cite{repairr1}, an assertion belongs to the valid counterexample set $V$ if it passes on $g$ and produces an assertion failure or program exception on $b$. A timeout does not establish a behavioral difference.
+
+We report \emph{patch success} when $p$ passes $U$. The project also records two joint outcomes. \emph{Joint success} requires patch success, at least one member of $V$, and a patch that passes every member of $V$. \emph{Strict joint success} additionally requires every assertion in $T$ to pass on $g$. A response containing a useful counterexample and an erroneous extra assertion can therefore satisfy the first joint criterion and fail the second. We retain format failures in the denominator.
+
+\subsection{Execution feedback and test oracles}
+RewardRepair incorporated compilation and test execution into the training loss for a patch generator \cite{rewardrepair}. Repair-R1 used rules for format compliance, test generation and patch quality, with equal weights across the three reward categories \cite{repairr1}. Our implementation asks which part of an answer earned a reward and assigns separate group-relative advantages to the corresponding tokens. A second distinction concerns evaluation: we score the very same generated patch with its initial assertions and again with the assertions obtained after executing it. We make no cross-paper performance comparison because the datasets, checkpoints and evaluation protocols differ.
+
+Two earlier testing techniques help explain the choice of an expected value in SCEG. Randoop records observed behavior in regression assertions, so that a later implementation can be checked for changes \cite{randoop}. Fraser and Zeller generated assertions that distinguish a program from a mutant by observing where their executions differ \cite{mutestoracles}. In SCEG, the program supplying the expected value is a repair the model has just proposed. A disagreement with the buggy function establishes a behavioral difference. Deciding which output satisfies the specification still requires independent evidence.
+
+This distinction matters in repair. Qi et al.\ found patches that passed a validation suite despite being incorrect \cite{plausible}. Liu et al.\ showed how additional tests expose errors in generated programs that previously passed evaluation \cite{evalplus}. We use a separate reference implementation for offline scoring so that a revised assertion can fail even when it agrees with the proposed patch.
+
+\begin{figure}[!tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, font=\small]
+\tikzset{stage/.style={draw=accent!80!black,rounded corners=2pt,fill=accent!4,
+  text width=3.8cm,align=center,minimum height=2.55cm,inner sep=5pt}}
+\node[stage] (train) at (0,0) {\textbf{Training}\\[3pt]
+Four answers per problem.\\
+Score assertions and patches using reference executions and the original suite.};
+\node[stage] (infer) at (5.30,0) {\textbf{Inference}\\[3pt]
+One greedy answer.\\
+Run the proposed patch and buggy function to revise expected values.};
+\node[stage] (eval) at (10.60,0) {\textbf{Offline evaluation}\\[3pt]
+Score the initial and revised assertions against the reference. Test the same patch in both conditions.};
+\draw[->,>=stealth,thick] (train.east) -- (infer.west);
+\draw[->,>=stealth,thick] (infer.east) -- (eval.west);
+\end{tikzpicture}
+\caption{How execution is used at each stage. The checkpoint passes from training to inference. The original response and its grounded counterpart pass to evaluation. Only training and offline scoring can consult the reference implementation and original tests.}
+\label{fig:overview}
+\end{figure}
+
+\input{method}
+
+\section{Experimental Setup}
+\subsection{Earlier GRPO experiment with Qwen2.5-Coder}
+We first tested whether an execution reward for a complete answer could improve both repair and test generation. We trained Qwen2.5-Coder-1.5B-Instruct \cite{qwen25} on 48 problems. For each of three seeds (46, 47 and 48), we started from its supervised adapter (SFT30) and ran 50 GRPO updates, sampling eight answers per prompt \cite{project}. On the same 100 development problems, joint successes increased from 35 to 38, 42 to 43, and 37 to 42 for the three seeds, respectively. Mean joint success rose from 38.00\% to 41.00\%, and mean strict joint success rose from 14.67\% to 20.67\%. The paired task-bootstrap 95\% interval for the joint gain was $[-1,+7]$ percentage points, conditional on these three seeds.
+
+The pilot left a question about which part of an answer had improved. With four samples per prompt, mean joint success was also 41.00\%, while strict joint success was 15.67\%. Thus, runs with the same joint success rate differed in whether their additional assertions were correct. Both sampling budget and gradient accumulation changed between these runs. The Qwen3.5-2B experiments below examine assertions and patches separately. All G48, G192 and G349 results refer to that later series.
+
+\subsection{Data and supervised initialization}
+The underlying functions come from HumanEval \cite{humaneval} and MBPP \cite{mbpp}. We partition by parent problem so that different faulty versions of the same function stay in the same partition. The supervised corpus comprises 1,473 defect records from 349 parent problems. Of these records, 452 are published APR-RL defects and 124 are previously verified public records. Another 302 and 595 were obtained by mutating reference functions from APR-RL and MBPP, respectively \cite{aprdata,project}. Each new mutant changes one site in the Python abstract syntax tree. We retain it when the reference passes the original suite and the mutant triggers an assertion failure or a program exception. Each supervised target contains a full repair and three assertions verified on the reference, at least one of which exposes the defect.
+
+The base is Qwen3.5-2B \cite{qwen}. We perform supervised fine-tuning (SFT) for one epoch with a rank-16 low-rank adaptation (LoRA) module, scaling parameter 32, and learning rate $10^{-4}$ \cite{lora}. The resulting checkpoint is both the supervised baseline and the starting point for the 192-problem runs. The trainable and frozen adapters share one base model.
+
+\subsection{Training runs and decoding budget}
+G192 denotes one online group of four full responses for each of 192 distinct training problems, or 768 sampled answers per run. The training prompt is limited to 1,536 tokens and the completion to 768, with sampling temperature 0.8, learning rate $10^{-5}$, and backward microbatch size one. The seed-42 run updated parameters on 187 of 192 groups. The seed-43 run used the same ordered task list, disabled LoRA dropout and skipped groups with no between-candidate contrast on either reward. It updated on 163 groups. We report the results of each run, as well as their arithmetic mean. The two runs differ in implementation as well as seed.
+
+G349 continues the seed-42 G192 adapter on the remaining 157 parent problems. It starts a fresh optimizer at $5\times10^{-6}$ and retains the original SFT adapter as the frozen reference. For context, the tables also include an earlier 48-problem configuration (G48), which used a different learning rate and loss normalization. All main evaluations use one greedy completion per task with a 1,024-token response budget. Grounding reuses that completion in full.
+
+\subsection{Paired evaluation}
+The development set has 100 problems (70 MBPP and 30 HumanEval). A second split contains 88 MBPP problems held out from training. Both splits were consulted during project iteration. We report them separately and pool their 188 distinct tasks when reporting overall rates. For checkpoint comparisons, we align outputs by split and task identifier. A gain is a task that changes from failure to success, and a loss is the reverse transition. For grounding comparisons we additionally hold the generated answer fixed. The reference implementation and original suite become available to the evaluator only after generation and grounding are complete.
+
+\input{results}
+
+\section{Limitations and Reproducibility}
+\subsection{Attribution and scope}
+The comparison with the SFT starting point measures what changed after the training procedure as a whole. The experiments do not isolate the contribution of individual reward coefficients, the decision to assign advantages by span, or the additional training budget. A direct test of span-level credit would keep the tasks, rollouts per task and update budget fixed while assigning one shared advantage across the whole answer. A separate continuation of SFT on the same 192 problems would help estimate the effect of spending the additional training budget on supervision.
+
+We evaluated segment-specific rewards and assertion grounding on Qwen3.5-2B. The earlier Qwen2.5-Coder pilot used a different training protocol, so the two series do not isolate the effect of the base model. Both evaluate Python functions whose behavior can be checked with finite test suites. The 88-problem split was held out from training but was used to compare iterations. Splitting by parent problem prevents leakage across our own defect variants, while prior exposure of the base model to public benchmarks remains unknown. Repository-scale repairs introduce dependencies and interactions that these function-level tasks do not exercise.
+
+\subsection{Available artifacts}
+The public release contains the training and evaluation code, dataset fingerprints, ordered case lists, and 1,028 sets of paired per-task labels from 11 run--split combinations \cite{project}. The labels can be aggregated on a CPU using \code{summarize.py --check} in the results directory. A complete rerun of historical training requires matching task JSONL files and the starting adapter. Training used a single 24\,GB RTX 4090. PyTorch recorded peak allocated memory of 6,131 and 6,130\,MiB in the two G192 runs, respectively. These figures measure allocator-tracked memory during training.
+
+\section{Conclusion}
+On 188 Python repair tasks, both G192 checkpoints produced more patches that passed the original tests and more strictly successful first answers than their supervised starting point. Executing those patches supplied a larger additional improvement in the assertion scores. Whether that change helped depended on the patch: in ten tasks a failing patch led the grounding procedure to erase all of the model's valid counterexamples. The same distinction affected checkpoint selection. Continuing to 349 training problems improved the unmodified strict count, while the highest grounded strict count remained 107 for G192 seed 42. Reporting the patch, the initial assertions and their revised versions makes both outcomes visible.
+
+\clearpage
+\begingroup
+\linespread{1.15}\selectfont
+\let\footnotesize\normalsize
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\endgroup
+\end{document}

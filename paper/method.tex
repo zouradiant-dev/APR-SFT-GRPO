@@ -1,0 +1,50 @@
+\section{Learning from Execution}
+\label{sec:method}
+
+\subsection{Scoring the patch and its assertions}
+Figure~\ref{fig:overview} distinguishes the three stages at which programs are executed. During training, the model samples four complete responses to the same defective function. Each response contains a JSON array of assertions followed by a Python patch. During training, the scorer can run the original tests and query the reference implementation. The generation prompt contains only the public task fields.
+
+For response \(i\), let \(B_i\) indicate that the patch passes the original test suite. Let \(C_i\) be the fraction of valid counterexamples that the patch passes, with \(C_i=0\) when the response supplies none. The patch reward is
+\begin{equation}
+R^{p}_i = 0.85 B_i + 0.15 C_i .
+\label{eq:patch}
+\end{equation}
+A patch that passes the suite earns at least \(0.85\), even if the model miscalculates every expected output. A patch that fails the suite can earn at most \(0.15\) from the tests supplied in the response.
+
+For the assertions, the scorer asks two separate questions. Did the model choose an input that reveals different behavior? Did it predict the reference result on that input? A valid counterexample establishes both. When the assertion fails on the reference, the scorer can sometimes recover evidence about the first question. It extracts the expression that calls the target function and runs the same expression on the reference and defective implementations. If the reference returns a supported value and the defective version returns a different value or raises an exception, the input receives credit for distinguishing the programs. An unsupported expression or an inconclusive execution earns no such credit.
+
+Let \(D_i\) indicate at least one confirmed distinguishing input and \(E_i\) indicate at least one valid counterexample. Let \(F_i\) be the fraction of assertions that pass on the reference, and let \(Q_i\) indicate that they all pass. We use
+\begin{equation}
+R^{a}_i = 0.40 D_i + 0.30 E_i + 0.20 F_i + 0.10\, Q_i E_i .
+\label{eq:assertion}
+\end{equation}
+Consider a response containing just one assertion. If its input distinguishes the programs but its expected value is wrong, the assertion block earns \(0.40\). Correcting that value to yield a valid counterexample raises the reward to \(1.00\). A correct assertion that passes on both implementations earns \(0.20\). Both raw rewards are zero for a response that fails the format check.
+
+\subsection{Assigning credit within a response}
+Following the group-relative update in GRPO \cite{grpo}, we compare candidates for the same task. The original GRPO advantage is scaled by the group's reward standard deviation. We use the mean-centered advantage discussed by Liu et al.\ in Dr.\ GRPO \cite{drgrpo}, computed separately for assertions and patches over the \(K=4\) candidates. Our G192 implementation retains per-response length averaging in the loss (Eq.~\ref{eq:objective}).
+\begin{equation}
+A^{s}_i=R^{s}_i-\frac{1}{K}\sum_{k=1}^{K} R^{s}_k,
+\qquad s\in\{a,p\}.
+\label{eq:group}
+\end{equation}
+The two advantages train a single policy adapter. We match decoded tokens to UTF-8 byte intervals in the original response. Tokens fully inside the Python block receive \(A^{p}_i\). Tokens fully inside the JSON block receive \(A^{a}_i\), with an adjustment for tokens contained in an individual assertion.
+
+For assertion \(j\), let \(c_{ij}\) be \(1.0\) for a valid counterexample, \(0.5\) for a distinguishing input with an incorrect expected value, \(0.15\) for a reference-passing assertion that fails to expose the defect, and \(-0.5\) otherwise. Inside assertion \(j\) the token weight becomes \(A^a_i+0.35(c_{ij}-\bar c_i)\), where \(\bar c_i\) is the mean across the assertions in this response. Thus two assertions in one answer can receive different weights even though they share the same patch. The adjustment vanishes for a response containing a single assertion. If the response cannot be parsed or its token boundaries cannot be recovered reliably, all its tokens receive the mean of its two block advantages.
+
+Each sampled group contributes at most one gradient step. For generated token \(t\) in response \(i\), write \(w_{it}\) for its assigned weight, \(\ell_{it}\) for its log probability under the current policy, and \(\ell^0_{it}\) for its log probability under the frozen SFT adapter. With \(\delta_{it}=\ell^0_{it}-\ell_{it}\) and \(T_i\) the number of unpadded completion tokens, the implemented loss is
+\begin{equation}
+\mathcal L=\frac{1}{K}\sum_{i=1}^{K}\frac{1}{T_i}\sum_{t=1}^{T_i}
+\left[
+-w_{it}\exp\!\left(\ell_{it}-\operatorname{sg}(\ell_{it})\right)
++\beta\left(\exp(\delta_{it})-1-\delta_{it}\right)
+\right] .
+\label{eq:objective}
+\end{equation}
+Here \(\operatorname{sg}\) stops the gradient. The first exponential evaluates to one but retains the policy gradient with respect to \(\ell_{it}\). The second term penalizes drift from the frozen adapter with \(\beta=0.02\). Averaging first over tokens within a completion gives each sampled response equal weight in the group loss.
+
+\subsection{Self-consistent execution grounding (SCEG)}
+Earlier in the project, we replayed saved answers with the input and patch fixed. Using the reference function to correct a mistaken expected value could recover a valid counterexample. At inference time we retained the fixed input and used the candidate patch to supply an expected value. The buggy implementation then served as a second check on the proposed revision. The released \texttt{apply\_sceg} function implements these steps on one generated answer \cite{scegcode}. The reference function and original test suite are available only during training and offline scoring.
+
+\emph{Recompute an expected value.} If an assertion raises an assertion failure on the proposed patch, SCEG checks whether it can identify the call and its expected value in an equality or a supported \code{isclose} comparison. It evaluates the expression containing the call on the patch. When the result can be represented as a Python literal, SCEG substitutes it for the expected value, leaving the call intact. It accepts the revision only if the revised assertion passes on the patch and triggers an assertion failure or a program exception on the defective implementation. It then removes duplicate assertions.
+
+\emph{Filter inconsistent assertions.} If several assertions remain and at least one passes on the patch and exposes a behavioral difference from the defective implementation, SCEG keeps all assertions that pass on the patch. If that condition fails, it retains the current set. Both operations use CPU execution and require zero additional model calls. The patch itself stays fixed. Agreement with it can therefore correct a mistaken expectation or propagate a mistaken repair. The offline reference scorer measures both outcomes.

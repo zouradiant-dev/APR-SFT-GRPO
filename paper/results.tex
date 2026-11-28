@@ -1,0 +1,109 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{What changes in the first answer after reinforcement learning?}
+
+Across the 188 tasks, the supervised model produced 118 patches that passed the original tests. The two G192 runs produced 126 and 124. Averaging the two runs gives a pass rate of 66.5\%, up from 62.8\% at the supervised checkpoint. The same comparison for strict joint success gives 26.6\%, up from 23.4\%. Both improvements are visible in the first greedy response, before any assertion is revised (Table~\ref{tab:main}). The earlier G48 run improved first-answer strict success by two tasks and lost two passing patches.
+
+\begin{table}[!htbp]
+\centering
+\caption{Number of successful tasks out of 188, aggregated from the project's paired task-level records \cite{scegresults}. The middle four columns describe the first answer. The last two columns pair that answer with its grounded version. A valid counterexample passes on the reference and fails on the buggy program.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrcc@{}}
+\toprule
+& \multicolumn{4}{c}{First answer} & \multicolumn{2}{c}{First answer $\to$ grounded}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+Training run & Format & Patch & Any valid & All assertions & Joint & Strict joint\\[-1pt]
+& valid & passes & counterexample & correct & success & success\\
+\midrule
+SFT                       &176&118&111&75&$77\to100$&$44\to99$\\
+G48, early version        &176&116&111&74&$76\to100$&$46\to99$\\
+G192, seed 42             &184&\textbf{126}&\textbf{118}&\textbf{85}&$81\to\mathbf{107}$&$51\to\mathbf{107}$\\
+G192, seed 43             &184&124&115&82&$82\to106$&$49\to105$\\
+G349, continued training  &182&123&115&83&$82\to105$&$\mathbf{53}\to104$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The net changes conceal substantial turnover. Against SFT, seed 42 gained 14 passing patches and lost 6. It gained 16 first-answer strict successes and lost 9. Seed 43 gained 13 passing patches and lost 7, and gained 10 strict successes and lost 5. An exploratory, two-sided exact McNemar test on the discordant strict-success pairs gives \(p=0.230\) for seed 42 and \(p=0.302\) for seed 43. Both runs improved the observed count on each split (Table~\ref{tab:split}), with only five to seven net gains across all 188 tasks. These tests describe each run separately because both use the same evaluation tasks.
+
+\begin{table}[!htbp]
+\centering
+\caption{Patch and strict joint successes by evaluation split. Each task contributes one greedy response per checkpoint. Grounding reuses that response.}
+\label{tab:split}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}lrrr@{\hspace{12pt}}rrr@{}}
+\toprule
+&\multicolumn{3}{c}{Development set (100)}&\multicolumn{3}{c}{MBPP holdout (88)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+& Patch & First strict & Grounded strict & Patch & First strict & Grounded strict\\
+\midrule
+SFT            &65&24&51&53&20&48\\
+G192, seed 42  &69&28&56&57&23&51\\
+G192, seed 43  &68&26&53&56&23&52\\
+G349           &65&29&54&58&24&50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What does grounding contribute at fixed model weights?}
+
+Grounding the seed-42 G192 responses raised strict joint success from 51 to 107 tasks. All 51 original successes were retained. The supervised checkpoint also benefited from the same operation, gaining 55 strict successes. Figure~\ref{fig:paired} distinguishes the effects of these comparisons. With both models evaluated after grounding, G192 led SFT by eight tasks. With both evaluated on their first answers, the gap was seven. The 63-task difference between the two opposite corners includes a change of both weights and inference procedure.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at (3.05,2.85) {\textbf{First answer}};
+\node at (8.15,2.85) {\textbf{After grounding}};
+\node[anchor=east] at (1.95,2.13) {SFT};
+\node[anchor=east] at (1.95,.40) {G192, seed 42};
+\foreach \x/\y/\val in {3.05/2.13/44,8.15/2.13/99,3.05/.40/51,8.15/.40/107}{
+ \node[draw=black!75,line width=.55pt,rounded corners=2pt,fill=black!4,
+       minimum width=14mm,minimum height=7.5mm] at (\x,\y) {\textbf{\val}};
+}
+\draw[->,>=stealth,thick] (3.83,2.13) -- node[above] {$+55$} (7.35,2.13);
+\draw[->,>=stealth,thick] (3.83,.40) -- node[above] {$+56$} (7.35,.40);
+\draw[->,>=stealth] (3.05,1.70) -- node[right] {$+7$} (3.05,.84);
+\draw[->,>=stealth] (8.15,1.70) -- node[right] {$+8$} (8.15,.84);
+\end{tikzpicture}
+\caption{Strict joint successes on the same 188 tasks. Moving right applies execution grounding to the saved patch and assertions. Moving down compares checkpoints at a fixed inference procedure.}
+\label{fig:paired}
+\end{figure}
+
+The operation logs for the 56 newly successful G192 answers record 46 cases with expected-value rewriting alone, seven with both rewriting and pruning, and three with pruning alone. These counts track which operations occurred. They do not identify which operation was sufficient in the seven mixed cases. To check whether removal could conceal a patch failure, we rescored final joint successes with one additional condition: the patch also had to pass every valid counterexample in the initial answer. Across the 1,028 task records in the 11 archived run-and-split combinations using grounding alone, every final joint success also satisfied that condition. A task can occur in several combinations.
+
+\subsection{When does a patch lead its assertions astray?}
+
+An aggregate joint metric cannot register a further loss on a task whose patch already fails the original suite. We therefore stratified the 188 seed-42 G192 answers by the offline patch score. All 56 new strict successes came from the 126 tasks whose patch passed the suite (Table~\ref{tab:conditional}). In the other 62 tasks, two acquired their first valid counterexample after grounding and ten lost their last one. These ten regressions are visible only when the assertions are scored independently of patch success.
+
+\begin{table}[!htbp]
+\centering
+\caption{G192 seed 42, before and after grounding. Each cell gives the number of tasks that gained / lost the indicated property. The original suite is used for this retrospective grouping and is unavailable to the grounding procedure.}
+\label{tab:conditional}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Property & Patch passed suite (126) & Other tasks (62)\\
+\midrule
+At least one valid counterexample &26 / 0&2 / 10\\
+Every assertion passed the reference &56 / 0&2 / 9\\
+Strict joint success &56 / 0&0 / 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{A patch corrects three expected values.}
+In MBPP/226, the patch selected characters at indices \(0,2,4,\ldots\) and passed the original tests. For the inputs \texttt{'abc'}, \texttt{'abcdefg'} and \texttt{'xyz'}, the model initially predicted \texttt{'a'}, \texttt{'adg'} and \texttt{'x'}. All three predictions agreed with the buggy function. Running the patch yielded \texttt{'ac'}, \texttt{'aceg'} and \texttt{'xz'} respectively. Each revised assertion passed on the reference and failed on the buggy function. All three assertions were retained, and the task became a strict joint success.
+
+\emph{A patch overwrites three correct expectations.}
+HumanEval/62 requires differentiating a polynomial whose coefficients are stored in ascending order of degree. For \texttt{[1, 2, 3]}, the initial assertion correctly expected \texttt{[2, 6]}. The patch removed the constant term and then numbered the remaining coefficients starting at zero, producing \texttt{[0, 3]}. The buggy implementation behaved differently from the patch, so the revised assertion satisfied the grounding rule. Offline evaluation found that all three initial assertions exposed the defect and that none of their replacements passed the reference. The patch failed the original tests throughout. Retaining the initial assertions alongside the revisions makes this loss observable.
+
+\subsection{Why select G192 after training on more tasks?}
+
+Continuing the seed-42 G192 run on 157 additional parent tasks produced G349. Its first answers gained seven strict successes and lost five, reaching 53. Patch passes fell from 126 to 123. Under the intended inference procedure, five tasks became strict successes after the switch to G349 and eight ceased to qualify, taking the grounded count from 107 to 104. On seven of those eight regressions, the candidate also lost credit on the original suite, including one answer that could no longer be parsed. The separate split results help locate the change: patch passes went from 57 to 58 on the MBPP holdout and from 69 to 65 on the development set.
+
+We selected G192 seed 42 for use with grounding. It had the highest pooled grounded strict count among the checkpoints evaluated. A deployment that must return the first answer unchanged would favor G349 on strict success. This ranking is conditional on the delivery metric and the observed continuation from one checkpoint.
