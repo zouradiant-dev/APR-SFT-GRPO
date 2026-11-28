@@ -14,3 +14,7 @@ publishes derived result labels. Changes are documented in provenance/source_map
 Referenced external assets: Qwen2.5-Coder-1.5B-Instruct, HumanEval and MBPP.
 Base models, adapters, benchmark source programs and raw model responses are
 not distributed in this release. Their respective upstream terms still apply.
+
+The Qwen3.5-2B P0 experiment is published under experiments/qwen35-p0/.
+It reuses the same APR task protocol and executor and adds split span credit,
+SCEG postprocessing, training manifests, and derived evaluation labels.

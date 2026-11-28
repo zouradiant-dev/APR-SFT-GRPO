@@ -13,6 +13,26 @@
       "bytes": 163
     },
     {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "a640f286f266cc61d1a8d0fe17834376b9608e00d13c1ed1ad9f81ebe72ed716",
+      "bytes": 1037
+    },
+    {
+      "path": "README.md",
+      "sha256": "c1ac8e004bda69122fbcdc1fd54432fd5e91bb1d650bee33a2cfcd0b29c1fdac",
+      "bytes": 6115
+    },
+    {
+      "path": "UPSTREAM_LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
       "path": "anchor_loss.py",
       "sha256": "34e9c64c3b400cca96d39839477f36b24cb9b5274f716492f097cf3adca25b29",
       "bytes": 4728
@@ -133,6 +153,96 @@
       "bytes": 3646
     },
     {
+      "path": "experiments/qwen35-p0/README.md",
+      "sha256": "7f7a5100e0baeb4c8bc4e02019d37a813caf7851c700a16a104ba5e1bec7b4f8",
+      "bytes": 6440
+    },
+    {
+      "path": "experiments/qwen35-p0/bounded_trace.py",
+      "sha256": "c9ef552a4084eac8af81f3c9a1bda0df188b6c9726e99905be8327d2daef9c73",
+      "bytes": 6448
+    },
+    {
+      "path": "experiments/qwen35-p0/configs/dataset_fingerprints.json",
+      "sha256": "85943d9af16f83bbb53a9719bd6a9cd0924e095003e7a86ca4fb8cdcad9ab5de",
+      "bytes": 249
+    },
+    {
+      "path": "experiments/qwen35-p0/configs/g192-seed42.json",
+      "sha256": "fc9d8332767608cdc27e2746bb1262405190b4495418262f5f185a312f2beb17",
+      "bytes": 14385
+    },
+    {
+      "path": "experiments/qwen35-p0/configs/g192-seed43.json",
+      "sha256": "0b83886475134264ff7a4c8781cb86e87f3d9d392198bfbf7c0cff33c3d93d2d",
+      "bytes": 14419
+    },
+    {
+      "path": "experiments/qwen35-p0/configs/g349-continue-seed42.json",
+      "sha256": "97d5ec03372d5474fe01926863975a811d197cd23ddbe797d1f333a53c83ed7c",
+      "bytes": 25701
+    },
+    {
+      "path": "experiments/qwen35-p0/eval_p0.py",
+      "sha256": "e53e00bf0390b350ba26f82f5c3ea2c4555becc4360a2ffc55ec2ccb8daa53be",
+      "bytes": 15210
+    },
+    {
+      "path": "experiments/qwen35-p0/examples/toy.jsonl",
+      "sha256": "3d149d0ec00b6249e4c4f3337c1b3fe63e5e5d9567ea29777b9b152db640c36b",
+      "bytes": 373
+    },
+    {
+      "path": "experiments/qwen35-p0/requirements.train.txt",
+      "sha256": "ffbb99f4f8822f4fc90a078860cf89d16db17219f68d448ba322b77dfd85681c",
+      "bytes": 79
+    },
+    {
+      "path": "experiments/qwen35-p0/results/README.md",
+      "sha256": "f8d3dd511823c397da9bd976464aa5b0f0134ac35540b4458374fce704980198",
+      "bytes": 2471
+    },
+    {
+      "path": "experiments/qwen35-p0/results/per_task_metrics.csv",
+      "sha256": "074690b1b1c1a24e027f906d189dd73c245ddbc5d796bd176e07c3b936f72159",
+      "bytes": 122255
+    },
+    {
+      "path": "experiments/qwen35-p0/results/summarize.py",
+      "sha256": "6b20a2a7d213b63bd1cfa5c5591eb0166d68f60dc18139981651d4eb8ff88852",
+      "bytes": 5650
+    },
+    {
+      "path": "experiments/qwen35-p0/results/summary.json",
+      "sha256": "836039045e63865c7f38445d3d81ee0df54b4e24e5dc61e3689cbe922142749b",
+      "bytes": 11768
+    },
+    {
+      "path": "experiments/qwen35-p0/span_credit.py",
+      "sha256": "5481ae3a3446a7a2cc6df7310e3275876d260ba61b2dfc58edf3c912fc60de8f",
+      "bytes": 20433
+    },
+    {
+      "path": "experiments/qwen35-p0/tests/test_p0.py",
+      "sha256": "d8d60ae2e637f06cfbe2ccf0c879c62c254589824b4bcd42fd44dcb519db38fc",
+      "bytes": 23572
+    },
+    {
+      "path": "experiments/qwen35-p0/train_p0.py",
+      "sha256": "a13105a11de37890c182ce714c29348aa0a67f6ada049b0b02912d3e1205103c",
+      "bytes": 29447
+    },
+    {
+      "path": "experiments/qwen35-p0/train_sft.py",
+      "sha256": "579778afb1585a258cac0241c827b5969143a33f1069b190d30b46ad4be1a955",
+      "bytes": 15173
+    },
+    {
+      "path": "experiments/qwen35-p0/ttsv.py",
+      "sha256": "423a73454f263b1cb9909b555c96e6645e7a8aa63da1ff9175305b68c7f512e0",
+      "bytes": 17004
+    },
+    {
       "path": "gated_reward.py",
       "sha256": "a243b80c2c7335cd7360089a86236aadfcdc9e5e8e61b0bd3e53523da63f07f2",
       "bytes": 2843
@@ -141,11 +251,6 @@
       "path": "input_coverage_reward.py",
       "sha256": "e1dd7095b494232ed9faabf4f6d3a613a9fede8116b0763be9f8316510baa465",
       "bytes": 5052
-    },
-    {
-      "path": "LICENSE",
-      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-      "bytes": 11357
     },
     {
       "path": "masked_data.py",
@@ -163,11 +268,6 @@
       "bytes": 1683
     },
     {
-      "path": "NOTICE",
-      "sha256": "a3530852741ab1eb161661febce7969e3213fa24b76e00a036ed5676ff2bcc86",
-      "bytes": 814
-    },
-    {
       "path": "provenance/source_map.json",
       "sha256": "03caeb81c47e5717f1af427727d290e9fc8c5674f80e1328eaff3bb0ec898bde",
       "bytes": 5729
@@ -178,24 +278,19 @@
       "bytes": 2479
     },
     {
-      "path": "README.md",
-      "sha256": "48bbc74500391438aea98a399f51fe880548c6a0de134c2fd58817b80b473aae",
-      "bytes": 5113
-    },
-    {
       "path": "requirements.train.txt",
       "sha256": "f9b19c9906b1034cd2e5baff7181dacd4b272c17d7e846ce0a64e89924b42171",
       "bytes": 280
     },
     {
-      "path": "results/per_task_metrics.csv",
-      "sha256": "797627afe4ac9a9700ca01541c043c3dcc102d102f25b74b5a7d3ad9f190e21b",
-      "bytes": 262503
-    },
-    {
       "path": "results/README.md",
       "sha256": "313409d970d856307657653a8b9bf76cb29d34c4b45d1ae19e414a59fc197501",
       "bytes": 1174
+    },
+    {
+      "path": "results/per_task_metrics.csv",
+      "sha256": "797627afe4ac9a9700ca01541c043c3dcc102d102f25b74b5a7d3ad9f190e21b",
+      "bytes": 262503
     },
     {
       "path": "results/rollout_diagnostics.json",
@@ -238,11 +333,6 @@
       "bytes": 8836
     },
     {
-      "path": "UPSTREAM_LICENSE",
-      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-      "bytes": 11357
-    },
-    {
       "path": "verify_release.py",
       "sha256": "5aea624c9f91bd31278e24b8dc78656001bc493e3d22d56de4c9c4d927626a5e",
       "bytes": 979
@@ -257,5 +347,6 @@
     "private filesystem paths"
   ],
   "manifest_self_excluded": true,
-  "new_GPU_experiment_performed": false
+  "new_GPU_experiment_performed": false,
+  "updated_at": "2026-11-28"
 }

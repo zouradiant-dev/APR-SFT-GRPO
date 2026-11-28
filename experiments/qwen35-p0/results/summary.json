@@ -1,0 +1,513 @@
+{
+  "run_split_groups": 11,
+  "records": 1028,
+  "runs": {
+    "g192_seed42": {
+      "dev100": {
+        "records": 100,
+        "metrics": {
+          "format_valid": {
+            "initial": 99,
+            "final": 99,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 69,
+            "final": 69,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 66,
+            "final": 72,
+            "gained": 10,
+            "lost": 4
+          },
+          "all_reference_pass": {
+            "initial": 52,
+            "final": 75,
+            "gained": 29,
+            "lost": 6
+          },
+          "joint_success": {
+            "initial": 46,
+            "final": 56,
+            "gained": 10,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 28,
+            "final": 56,
+            "gained": 28,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 56,
+          "strict_success": 56
+        }
+      },
+      "holdout88": {
+        "records": 88,
+        "metrics": {
+          "format_valid": {
+            "initial": 85,
+            "final": 85,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 57,
+            "final": 57,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 52,
+            "final": 64,
+            "gained": 18,
+            "lost": 6
+          },
+          "all_reference_pass": {
+            "initial": 33,
+            "final": 59,
+            "gained": 29,
+            "lost": 3
+          },
+          "joint_success": {
+            "initial": 35,
+            "final": 51,
+            "gained": 16,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 23,
+            "final": 51,
+            "gained": 28,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 51,
+          "strict_success": 51
+        }
+      }
+    },
+    "g192_seed43": {
+      "dev100": {
+        "records": 100,
+        "metrics": {
+          "format_valid": {
+            "initial": 99,
+            "final": 99,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 68,
+            "final": 68,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 66,
+            "final": 68,
+            "gained": 7,
+            "lost": 5
+          },
+          "all_reference_pass": {
+            "initial": 52,
+            "final": 72,
+            "gained": 27,
+            "lost": 7
+          },
+          "joint_success": {
+            "initial": 46,
+            "final": 53,
+            "gained": 7,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 26,
+            "final": 53,
+            "gained": 27,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 53,
+          "strict_success": 53
+        }
+      },
+      "holdout88": {
+        "records": 88,
+        "metrics": {
+          "format_valid": {
+            "initial": 85,
+            "final": 85,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 56,
+            "final": 56,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 49,
+            "final": 64,
+            "gained": 19,
+            "lost": 4
+          },
+          "all_reference_pass": {
+            "initial": 30,
+            "final": 60,
+            "gained": 31,
+            "lost": 1
+          },
+          "joint_success": {
+            "initial": 36,
+            "final": 53,
+            "gained": 17,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 23,
+            "final": 52,
+            "gained": 29,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 53,
+          "strict_success": 52
+        }
+      }
+    },
+    "g349_seed42": {
+      "dev100": {
+        "records": 100,
+        "metrics": {
+          "format_valid": {
+            "initial": 99,
+            "final": 99,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 65,
+            "final": 65,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 67,
+            "final": 70,
+            "gained": 9,
+            "lost": 6
+          },
+          "all_reference_pass": {
+            "initial": 53,
+            "final": 69,
+            "gained": 25,
+            "lost": 9
+          },
+          "joint_success": {
+            "initial": 45,
+            "final": 54,
+            "gained": 9,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 29,
+            "final": 54,
+            "gained": 25,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 54,
+          "strict_success": 54
+        }
+      },
+      "holdout88": {
+        "records": 88,
+        "metrics": {
+          "format_valid": {
+            "initial": 83,
+            "final": 83,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 58,
+            "final": 58,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 48,
+            "final": 60,
+            "gained": 17,
+            "lost": 5
+          },
+          "all_reference_pass": {
+            "initial": 30,
+            "final": 56,
+            "gained": 27,
+            "lost": 1
+          },
+          "joint_success": {
+            "initial": 37,
+            "final": 51,
+            "gained": 14,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 24,
+            "final": 50,
+            "gained": 26,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 51,
+          "strict_success": 50
+        }
+      }
+    },
+    "old_grpo48": {
+      "holdout88": {
+        "records": 88,
+        "metrics": {
+          "format_valid": {
+            "initial": 74,
+            "final": 74,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 49,
+            "final": 49,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 46,
+            "final": 55,
+            "gained": 13,
+            "lost": 4
+          },
+          "all_reference_pass": {
+            "initial": 27,
+            "final": 49,
+            "gained": 25,
+            "lost": 3
+          },
+          "joint_success": {
+            "initial": 33,
+            "final": 44,
+            "gained": 11,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 19,
+            "final": 43,
+            "gained": 24,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 44,
+          "strict_success": 43
+        }
+      }
+    },
+    "p0_g48": {
+      "dev100": {
+        "records": 100,
+        "metrics": {
+          "format_valid": {
+            "initial": 97,
+            "final": 97,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 64,
+            "final": 64,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 63,
+            "final": 67,
+            "gained": 8,
+            "lost": 4
+          },
+          "all_reference_pass": {
+            "initial": 44,
+            "final": 68,
+            "gained": 28,
+            "lost": 4
+          },
+          "joint_success": {
+            "initial": 43,
+            "final": 51,
+            "gained": 8,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 25,
+            "final": 51,
+            "gained": 26,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 51,
+          "strict_success": 51
+        }
+      },
+      "holdout88": {
+        "records": 88,
+        "metrics": {
+          "format_valid": {
+            "initial": 79,
+            "final": 79,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 52,
+            "final": 52,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 48,
+            "final": 60,
+            "gained": 18,
+            "lost": 6
+          },
+          "all_reference_pass": {
+            "initial": 30,
+            "final": 54,
+            "gained": 28,
+            "lost": 4
+          },
+          "joint_success": {
+            "initial": 33,
+            "final": 49,
+            "gained": 16,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 21,
+            "final": 48,
+            "gained": 27,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 49,
+          "strict_success": 48
+        }
+      }
+    },
+    "sft": {
+      "dev100": {
+        "records": 100,
+        "metrics": {
+          "format_valid": {
+            "initial": 96,
+            "final": 96,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 65,
+            "final": 65,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 61,
+            "final": 67,
+            "gained": 10,
+            "lost": 4
+          },
+          "all_reference_pass": {
+            "initial": 46,
+            "final": 69,
+            "gained": 27,
+            "lost": 4
+          },
+          "joint_success": {
+            "initial": 41,
+            "final": 51,
+            "gained": 10,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 24,
+            "final": 51,
+            "gained": 27,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 51,
+          "strict_success": 51
+        }
+      },
+      "holdout88": {
+        "records": 88,
+        "metrics": {
+          "format_valid": {
+            "initial": 80,
+            "final": 80,
+            "gained": 0,
+            "lost": 0
+          },
+          "repair_pass": {
+            "initial": 53,
+            "final": 53,
+            "gained": 0,
+            "lost": 0
+          },
+          "has_valid_counterexample": {
+            "initial": 50,
+            "final": 60,
+            "gained": 15,
+            "lost": 5
+          },
+          "all_reference_pass": {
+            "initial": 29,
+            "final": 55,
+            "gained": 29,
+            "lost": 3
+          },
+          "joint_success": {
+            "initial": 36,
+            "final": 49,
+            "gained": 13,
+            "lost": 0
+          },
+          "strict_success": {
+            "initial": 20,
+            "final": 48,
+            "gained": 28,
+            "lost": 0
+          }
+        },
+        "conservative_final": {
+          "joint_success": 49,
+          "strict_success": 48
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,26 @@
 # APR-SFT-GRPO
 
-**单卡LoRA SFT → GRPO：Python代码修复与反例测试生成。**
+用单卡 LoRA SFT 和执行反馈 GRPO，让语言模型在同一份回答里生成 Python 反例断言和修复补丁。评测分别检查补丁是否通过原测试、断言能否揭错，以及两者是否同时成立。
 
-使用Qwen2.5-Coder-1.5B-Instruct，在一个回答中生成能揭露缺陷的测试断言和修复代码。项目实现执行反馈奖励、固定SFT参考策略、单rank16 actor、测试质量门控及监督保留对照，重点研究从已有SFT能力继续进行GRPO后的开发集表现。
+## 最新实验 · Qwen3.5-2B
 
-## 已完成的结果
+P0 分别给补丁和断言分配奖励与组内优势。推理阶段的 SCEG 用补丁执行结果校正断言，再验证它是否能揭露缺陷，额外模型生成次数为 0。
+
+| dev100 + MBPP 88，合计 188 题 | SFT | G192 seed 42 | G192 seed 43 | G349 续训 seed 42 |
+|---|---:|---:|---:|---:|
+| 补丁通过原测试 | 118 | **126** | 124 | 123 |
+| 严格联合，单次生成 | 44 | 51 | 49 | **53** |
+| 严格联合，开启 SCEG | 99 | **107** | 105 | 104 |
+
+两次 G192 相比 SFT 分别多修对 8 题和 6 题，单次生成的严格联合分别多 7 题和 5 题。当前采用 **G192 seed 42 + SCEG**。G349 从同一权重多训练 157 道原题，单次生成的严格联合有所提升，开启 SCEG 后比 G192 少 3 题。
+
+- [项目结构、奖励设计与完整运行命令](experiments/qwen35-p0/README.md)
+- [逐题指标和 CPU 复算](experiments/qwen35-p0/results/README.md)
+- [历史 Qwen2.5 实验](#历史实验)
+
+## 历史实验
+
+以下记录使用 Qwen2.5-Coder-1.5B-Instruct，独立于上述 Qwen3.5 实验。
 
 seed46/47/48分别从各自的三断言SFT30检查点出发，纯GRPO各训练50步。下表为三seed平均的**原联合成功率**：
 
@@ -39,7 +55,7 @@ flowchart LR
   C --> E
 ```
 
-## 本地查看和复算
+## 历史实验的本地复算
 
 Python3.10及以上，仅需标准库：
 
@@ -54,13 +70,13 @@ python train.py --config configs/grpo8.json --dry-run
 
 `summarize.py`从2,280条公开逐题标签重算两套集合、五条路线、三个seed的成绩，不执行模型和任务程序。`--check`将计数与历史汇总核对；这些标签是原运行记录的派生数据，复算不等于独立重放原始评分。
 
-## 训练与评估代码
+## 历史训练与评估代码
 
 [运行说明](docs/RUNNING.md)提供依赖、任务格式、原生LoRA训练与单回答评估入口。历史GPU环境为RTX4090、PyTorch2.7.0+cu126、TRL0.18.2、PEFT0.15.2；依赖版本见[requirements.train.txt](requirements.train.txt)。
 
 本公开版抽取已完成实验的训练组件，新增可移植路径参数。奖励、固定参考和监督掩码保留原实现；云端启动、完整断点封条及历史机器绑定已移除。公开入口通过静态、配置及CPU单元检查，发布时没有重新执行GPU端到端训练。
 
-## 目录
+## 历史代码目录
 
 ```text
 aprkit/                 任务解析、执行器、评分、单actor/固定参考和数值监控
@@ -81,4 +97,4 @@ provenance/              公开文件哈希、来源与提取说明
 
 ## 来源
 
-任务研究基于[APR-RL](https://github.com/Tomsawyerhu/APR-RL)，模型使用[Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)，任务来源为HumanEval与MBPP。保留[Apache-2.0许可证](LICENSE)、[上游许可证](UPSTREAM_LICENSE)及[来源说明](NOTICE)。
+任务研究基于[APR-RL](https://github.com/Tomsawyerhu/APR-RL)，模型分别使用 [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) 和 [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)，任务来源为HumanEval与MBPP。保留[Apache-2.0许可证](LICENSE)、[上游许可证](UPSTREAM_LICENSE)及[来源说明](NOTICE)。

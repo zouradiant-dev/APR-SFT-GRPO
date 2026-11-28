@@ -1,0 +1,1 @@
+{"dataset": "mbpp", "id": "toy-add", "question": "Return the sum of two integers.", "entry_point": "add", "buggy_code": "def add(a, b):\n    return a - b\n", "ground_truth": "def add(a, b):\n    return a + b\n", "test_code": "assert add(2, 3) == 5\nassert add(0, 0) == 0\n", "supervised_tests": ["assert add(2, 3) == 5", "assert add(1, 1) == 2", "assert add(-1, 1) == 0"]}
